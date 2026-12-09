@@ -3,7 +3,7 @@ const $=s=>document.querySelector(s), esc=x=>String(x??'').replace(/[&<>"']/g,c=
 const days=['','週一','週二','週三','週四','週五','週六'];
 let api,user,data,tab='compare',draft=[],dirty=false,people=[],chosen=new Set(),comparison=[],groupId='',members=[],search='',filter='',length=1,only=false,checkedAt='';
 let mutation=false,authReady=false,authUserId=null;
-const fmt=x=>x?new Date(x).toLocaleString('zh-TW',{hour12:false}):'尚未確認';
+const fmt=x=>x?new Date(x).toLocaleString('zh-Hant',{hour12:false}):'尚未確認';
 function notice(text,error=false){const n=$('#notice');n.textContent=text;n.className=error?'error':'';n.hidden=false;}
 function hideNotice(){$('#notice').hidden=true;}
 async function rpc(action,params={}){const {data:d,error}=await api.rpc('P126Action',{p_action:action,p_data:params});if(error)throw error;return d;}
@@ -81,7 +81,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(act==='reload-people'){await refresh();await showTab('compare');}
  if(act==='select-visible'){visiblePeople().forEach(p=>chosen.add(p.UserID));comparison=[];renderPicker();renderResults();}
  if(act==='clear-selection'){chosen.clear();comparison=[];renderPicker();renderResults();}
- if(act==='compare'){if(!chosen.size)throw Error('請先選取至少一人');comparison=await rpc('compare',{user_ids:[...chosen]});checkedAt=new Date().toLocaleString('zh-TW');renderResults();}
+ if(act==='compare'){if(!chosen.size)throw Error('請先選取至少一人');comparison=await rpc('compare',{user_ids:[...chosen]});checkedAt=new Date().toLocaleString('zh-Hant');renderResults();}
  if(act==='detail')detail(+b.dataset.day,+b.dataset.period);
  },b);
 });
